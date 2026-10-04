@@ -1,0 +1,53 @@
+/* clip-tools の見た目。ブログ（WordPress）の固定ページに組み込んでも、テーマの見た目とぶつからないよう、
+   すべて .clip-tool の中だけに効く書き方にしている。文字の種類・大きさ・色は、置いたページ（テーマ）のものをそのまま使う。
+   見出しには h2・h3 を使わない（テーマの目次に拾われてしまうため） */
+.clip-tool{--ct-line:#d8dce2;--ct-sub:#666;--ct-accent:#1a7fb5;--ct-soft:#fafbfc;container-type:inline-size;margin:1em 0}
+.clip-tool *{box-sizing:border-box}
+.clip-tool [hidden]{display:none !important}   /* 下の display の指定より「隠す」を優先する */
+
+/* 左右の2列。置いた場所の幅が狭いとき（ブログの本文など）は、上下に並べる */
+.clip-tool .ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@container (max-width:860px){ .clip-tool .ct-grid{grid-template-columns:minmax(0,1fr)} }
+.clip-tool .ct-card{border:1px solid var(--ct-line);border-radius:8px;padding:14px;min-width:0;background:#fff}
+.clip-tool .ct-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.clip-tool .ct-title{font-weight:bold;font-size:15px}
+
+/* 貼り付けの枠 */
+.clip-tool .ct-drop{border:2px dashed var(--ct-line);border-radius:8px;min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ct-sub);font-size:14px;position:relative;overflow:auto;background:var(--ct-soft);padding:10px;outline:none}
+.clip-tool .ct-drop:focus{border-color:var(--ct-accent)}
+.clip-tool .ct-key{display:block;font-size:26px;font-weight:bold;color:var(--ct-accent);margin-bottom:6px;letter-spacing:1px;line-height:1.4}
+.clip-tool .ct-key kbd{font-family:inherit;font-size:inherit;color:inherit;border:1px solid var(--ct-line);border-bottom-width:3px;border-radius:6px;padding:2px 10px;background:#fff;box-shadow:none}
+.clip-tool .ct-what{display:block;font-size:14px;color:inherit;margin-bottom:4px}
+.clip-tool .ct-stage{position:relative;display:none}
+.clip-tool .ct-stage img{display:block;max-width:100%;margin:0}
+.clip-tool .ct-stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+
+/* 部品 */
+.clip-tool .ct-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px;font-size:13px}
+.clip-tool .ct-row label{white-space:normal;margin:0;font-weight:normal;display:inline-flex;align-items:center;gap:4px}
+.clip-tool button{font:inherit;font-size:13px;line-height:1.5;padding:5px 12px;margin:0;border:1px solid var(--ct-line);border-radius:6px;background:#fff;color:inherit;cursor:pointer;box-shadow:none}
+.clip-tool button:hover:not(:disabled){border-color:var(--ct-accent)}
+.clip-tool button:disabled{opacity:.5;cursor:default}
+.clip-tool select{font:inherit;font-size:13px;padding:2px 4px;margin:0;max-width:100%}
+.clip-tool input[type=checkbox]{margin:0}
+.clip-tool input[type=range]{width:110px;margin:0}
+.clip-tool .ct-status{font-size:13px;color:var(--ct-sub);min-height:1.6em}
+.clip-tool .ct-status a{color:var(--ct-accent)}
+.clip-tool progress{width:160px}
+.clip-tool details{margin-top:10px;font-size:13px}
+.clip-tool details summary{cursor:pointer;color:var(--ct-sub)}
+.clip-tool .ct-note{font-size:12px;color:var(--ct-sub);margin:8px 0 0}
+
+/* 結果の欄 */
+/* 形式のタブ：全部同じ幅のマス目。アイコンの下に短い名前。幅が狭いときは3つずつ並べる */
+.clip-tool .ct-tabs{display:grid;grid-template-columns:repeat(var(--ct-tab-count,6),minmax(0,1fr));gap:6px;margin-bottom:8px}
+@container (max-width:520px){ .clip-tool .ct-tabs{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.clip-tool .ct-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;min-height:54px;font-size:12px;white-space:nowrap;overflow:hidden}
+.clip-tool .ct-tabs button svg{display:block;flex:none}
+.clip-tool .ct-tabs button.ct-on{background:var(--ct-accent);color:#fff;border-color:var(--ct-accent)}
+.clip-tool textarea.ct-out{display:block;width:100%;min-height:280px;margin:0;font-family:Consolas,"BIZ UDGothic",monospace;font-size:13px;line-height:1.5;color:inherit;background:#fff;border:1px solid var(--ct-line);border-radius:6px;padding:8px;resize:vertical}
+.clip-tool .ct-preview{margin-top:10px;font-size:13px;overflow:auto;max-height:260px}
+.clip-tool .ct-preview table{border-collapse:collapse;margin:0;width:auto}
+.clip-tool .ct-preview th,.clip-tool .ct-preview td{border:1px solid var(--ct-line);padding:3px 6px;white-space:nowrap}
+.clip-tool .ct-preview th{background:#f0f2f5}
+.clip-tool .ct-preview p{margin:0 0 4px}

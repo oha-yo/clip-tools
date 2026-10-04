@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>clip-tools</title>
+<style>
+body{margin:0;padding:16px 20px;background:#f6f7f9;color:#222;font-family:"Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+.page{max-width:1000px;margin:0 auto}
+h1{font-size:18px;margin:0 0 4px}
+.lead{font-size:13px;color:#666;margin:0 0 12px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tool{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #d8dce2;border-radius:8px;padding:18px}
+.tool:hover{border-color:#1a7fb5}
+.tool .name{display:block;margin:0 0 6px;font-size:17px;font-weight:bold;color:#1a7fb5}
+.tool p{margin:0 0 8px;font-size:14px}
+.tool ul{margin:0;padding-left:1.2em;font-size:13px;color:#666}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>clip-tools</h1>
+  <p class="lead">クリップボードの中身を、Markdown・HTML などに変換する道具。どちらも Ctrl+V で貼り付けるだけで、ブラウザの中だけで動きます。</p>
+  <div class="tools">
+    <a class="tool" href="table/index.html">
+      <span class="name">表の変換</span>
+      <p>Excel・Word・Web ページでコピーした表を変換</p>
+      <ul>
+        <li>読み間違いなし（OCR を使わない）</li>
+        <li>Markdown / HTML / テキスト / テキストアート / SVG</li>
+        <li>太字・取り消し線・色も反映</li>
+        <li>ネット不要</li>
+      </ul>
+    </a>
+    <a class="tool" href="ocr/index.html">
+      <span class="name">画像の文字読み取り（OCR）</span>
+      <p>画面の切り取り（Win+Shift+S）などの画像から文字を読む</p>
+      <ul>
+        <li>文字の位置から表を組み立て直す</li>
+        <li>Markdown / HTML / テキスト / テキストアート</li>
+        <li>読み間違いが残ることがある</li>
+        <li>初回だけ読み取り用データ（十数MB）をダウンロード</li>
+      </ul>
+    </a>
+  </div>
+</div>
+</body>
+</html>

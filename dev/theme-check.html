@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブログの中での見え方の確認</title>
+<!-- ブログ（Cocoon）の CSS の写し（https://oha-yo.com のページに埋め込まれているもの）。公開しない（.gitignore） -->
+<link rel="stylesheet" href="cocoon-inline.css">
+<link rel="stylesheet" href="../common/clip.css">
+</head>
+<!-- body の class も、ブログの記事のページと同じにしている（Cocoon はこれで見た目を切り替えるため） -->
+<body class="page-template-default page wp-theme-cocoon-master wp-child-theme-cocoon-child-master body public-page page-body ff-hiragino fz-18px fw-400 sidebar-right font-awesome-4">
+<div id="container" class="container cf">
+  <div id="header-container" class="header-container"><div class="header-container-in"><header id="header" class="header cf"><div id="header-in" class="header-in wrap cf" style="padding:16px 0;text-align:center;font-weight:bold">（ブログのヘッダーのつもり）コピペで使う</div></header></div></div>
+  <div id="content" class="content cf">
+    <div id="content-in" class="content-in wrap">
+      <main id="main" class="main">
+        <article class="article">
+          <header class="article-header entry-header"><h1 class="entry-title">表の変換（確認用）</h1></header>
+          <div class="entry-content cf">
+            <p>ここは固定ページの本文のつもりです。下にツールを置いています。検索欄（右のサイドバー）に文字を貼り付けても、ツールが横取りしないことを確かめてください。</p>
+            <div id="tool-here"></div>
+            <h2>使い方</h2>
+            <p>（説明の文章のつもり）</p>
+          </div>
+        </article>
+      </main>
+      <div id="sidebar" class="sidebar sidebar-right cf" role="complementary">
+        <aside class="widget widget-sidebar widget_search">
+          <form class="search-box input-box" onsubmit="return false">
+            <input type="text" placeholder="サイト内を検索" class="search-edit" name="s">
+          </form>
+        </aside>
+        <aside class="widget widget-sidebar"><h3 class="widget-sidebar-title widget-title">カテゴリー</h3><ul><li>（サイドバーのつもり）</li></ul></aside>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// ?tool=table か ?tool=ocr で、置くツールを切り替える
+const tool = new URLSearchParams(location.search).get('tool') === 'ocr' ? 'ocr' : 'table';
+document.querySelector('.entry-title').textContent = (tool === 'ocr' ? '画像の文字読み取り' : '表の変換') + '（確認用）';
+document.getElementById('tool-here').outerHTML = tool === 'ocr'
+  ? '<div class="clip-tool" data-tool="ocr" data-table-url="theme-check.html?tool=table"></div>'
+  : '<div class="clip-tool" data-tool="table" data-ocr-url="theme-check.html?tool=ocr"></div>';
+for (const src of ['../common/formats.js', '../common/output.js', `../${tool}.js`]) {
+  const s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
