@@ -28,7 +28,7 @@
 .clip-tool button{font:inherit;font-size:13px;line-height:1.5;padding:5px 12px;margin:0;border:1px solid var(--ct-line);border-radius:6px;background:#fff;color:inherit;cursor:pointer;box-shadow:none}
 .clip-tool button:hover:not(:disabled){border-color:var(--ct-accent)}
 .clip-tool button:disabled{opacity:.5;cursor:default}
-.clip-tool select{font:inherit;font-size:13px;padding:2px 4px;margin:0;max-width:100%}
+.clip-tool select{font:inherit;font-size:13px;padding:2px 4px;margin:0;width:auto;max-width:100%}   /* テーマが select を横いっぱいにするので、中身の幅に戻す */
 .clip-tool input[type=checkbox]{margin:0}
 .clip-tool input[type=range]{width:110px;margin:0}
 .clip-tool .ct-status{font-size:13px;color:var(--ct-sub);min-height:1.6em}
@@ -37,6 +37,35 @@
 .clip-tool details{margin-top:10px;font-size:13px}
 .clip-tool details summary{cursor:pointer;color:var(--ct-sub)}
 .clip-tool .ct-note{font-size:12px;color:var(--ct-sub);margin:8px 0 0}
+
+/* SVG 整形ツール：設定の列を細めにする（幅が狭いときは上下に並ぶ） */
+.clip-tool .ct-grid-side{grid-template-columns:minmax(260px,330px) minmax(0,1fr)}
+@container (max-width:860px){ .clip-tool .ct-grid-side{grid-template-columns:minmax(0,1fr)} }
+.clip-tool .ct-svg-drop{min-height:120px;cursor:pointer;margin-bottom:12px}
+.clip-tool .ct-drop.ct-over{border-color:var(--ct-accent);background:#eef6fb}
+.clip-tool .ct-svg-group{margin:0 0 12px;font-size:13px}
+.clip-tool .ct-svg-group label{display:flex;align-items:center;gap:4px;margin:3px 0;font-weight:normal}
+.clip-tool .ct-svg-legend{font-weight:bold;margin-bottom:4px}
+.clip-tool .ct-svg-indent{margin:0 0 4px 20px}
+.clip-tool .ct-svg-indent .ct-note,.clip-tool .ct-svg-group .ct-note{margin:2px 0 0}
+.clip-tool input[type=number]{width:80px;padding:2px 4px;margin:0;font:inherit;font-size:13px}
+.clip-tool .ct-svg-empty{color:var(--ct-sub);padding:40px 0;text-align:center;font-size:14px}
+.clip-tool .ct-svg-switches{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.clip-tool .ct-seg{display:inline-flex}
+.clip-tool .ct-seg button{border-radius:0;margin-left:-1px}
+.clip-tool .ct-seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.clip-tool .ct-seg button:last-child{border-radius:0 6px 6px 0}
+.clip-tool .ct-seg button[aria-pressed="true"]{background:var(--ct-accent);border-color:var(--ct-accent);color:#fff;font-weight:bold;position:relative;z-index:1}
+.clip-tool .ct-seg button[aria-pressed="true"]:disabled{opacity:1;background:#9fb8d4;border-color:#9fb8d4}
+.clip-tool .ct-svg-meta{font-size:13px;color:var(--ct-sub);margin:0 0 8px}
+.clip-tool .ct-svg-meta b{color:inherit;font-weight:bold}
+.clip-tool .ct-svg-stage{min-height:220px;border:1px solid var(--ct-line);border-radius:6px;padding:10px;overflow:auto;background:conic-gradient(#eee 25%,#fff 0 50%,#eee 0 75%,#fff 0) 0 0/16px 16px}
+.clip-tool .ct-svg-stage img{display:block;max-width:none;margin:0}
+.clip-tool .ct-svg-stage.ct-fit img{max-width:100%;height:auto}
+.clip-tool .ct-svg-notice{border-radius:6px;padding:8px 10px;margin-top:10px;display:none;font-size:13px}
+.clip-tool .ct-svg-notice.ct-warn{display:block;background:#fff8c5;color:#9a6700}
+.clip-tool .ct-svg-notice.ct-ok{display:block;background:#dafbe1;color:#1a7f37}
+.clip-tool .ct-svg-code{background:#f6f8fa;border:1px solid var(--ct-line);border-radius:6px;padding:10px;max-height:360px;overflow:auto;font-size:12px;line-height:1.5;margin:6px 0 0;white-space:pre}
 
 /* 結果の欄 */
 /* 形式のタブ：全部同じ幅のマス目。アイコンの下に短い名前。幅が狭いときは3つずつ並べる */

@@ -37,12 +37,16 @@
   </div>
 </div>
 <script>
-// ?tool=table か ?tool=ocr で、置くツールを切り替える
-const tool = new URLSearchParams(location.search).get('tool') === 'ocr' ? 'ocr' : 'table';
-document.querySelector('.entry-title').textContent = (tool === 'ocr' ? '画像の文字読み取り' : '表の変換') + '（確認用）';
-document.getElementById('tool-here').outerHTML = tool === 'ocr'
-  ? '<div class="clip-tool" data-tool="ocr" data-table-url="theme-check.html?tool=table"></div>'
-  : '<div class="clip-tool" data-tool="table" data-ocr-url="theme-check.html?tool=ocr"></div>';
+// ?tool=table・?tool=ocr・?tool=svg-format で、置くツールを切り替える
+const TOOLS = {
+  table: { name: '表の変換', box: '<div class="clip-tool" data-tool="table" data-ocr-url="theme-check.html?tool=ocr"></div>' },
+  ocr: { name: '画像の文字読み取り', box: '<div class="clip-tool" data-tool="ocr" data-table-url="theme-check.html?tool=table"></div>' },
+  'svg-format': { name: 'SVG 整形ツール', box: '<div class="clip-tool" data-tool="svg-format"></div>' },
+};
+const asked = new URLSearchParams(location.search).get('tool');
+const tool = TOOLS[asked] ? asked : 'table';
+document.querySelector('.entry-title').textContent = TOOLS[tool].name + '（確認用）';
+document.getElementById('tool-here').outerHTML = TOOLS[tool].box;
 for (const src of ['../common/formats.js', '../common/output.js', `../${tool}.js`]) {
   const s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s);
 }
