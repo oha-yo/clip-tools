@@ -1,3 +1,4 @@
+// https://github.com/oha-yo/clip-tools
 // clip-tools の共通の部品：表（2次元の配列）を各形式に変換する。
 // 表の変換（table）と画像の文字読み取り（ocr）の両方で使う。画面には触らず、設定は opts で受け取る。
 //

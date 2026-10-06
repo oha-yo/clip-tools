@@ -1,3 +1,4 @@
+// https://github.com/oha-yo/clip-tools
 // clip-tools：表の変換（Excel・Word・Web の表 → Markdown / HTML / テキスト / テキストアート / SVG）
 // 置き方：<div class="clip-tool" data-tool="table" data-ocr-url="OCR のページの URL"></div> のあとで、
 //         common/formats.js → common/output.js → table.js の順に読み込む。画面の部品はこの JS が箱の中に作る。

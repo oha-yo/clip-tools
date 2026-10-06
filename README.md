@@ -143,4 +143,6 @@ Office（PowerPoint など）で出力した SVG を、読みやすく整形し�
   - Windows の OCR（Snipping Tool と同じもの。日本語に強い）で文字と位置を読み、表の組み立てはこのツールのやり方を使う
   - ローカルの Ollama のビジョンモデル（Gemma 3、Qwen2.5-VL など）に画像を渡して Markdown にしてもらう
 - 表の変換に形式を足す（Redmine の書式（Textile）、JSON など。CSV は 2026-10-04 に追加済み）
-- 使えそうなら、ブログの `tools/` に置く（表の変換は外部の CDN に頼らないので置きやすい）
+
+## ライセンス
+MIT License（[LICENSE](LICENSE)）

@@ -1,3 +1,4 @@
+// https://github.com/oha-yo/clip-tools
 // clip-tools：画像の文字読み取り（OCR：画像 → Markdown / HTML / テキスト / テキストアート）
 // 置き方：<div class="clip-tool" data-tool="ocr" data-table-url="表の変換のページの URL"></div> のあとで、
 //         common/formats.js → common/output.js → ocr.js の順に読み込む。画面の部品はこの JS が箱の中に作る。

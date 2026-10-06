@@ -1,3 +1,4 @@
+// https://github.com/oha-yo/clip-tools
 // clip-tools：SVG 整形ツール（Office などで出力した SVG を、読みやすく整形し、ブログなどで使いやすい大きさに調整する）
 // 置き方：<div class="clip-tool" data-tool="svg-format"></div> のあとで、common/output.js → svg-format.js の順に読み込む
 //         （output.js は、貼り付けを横取りしてよいかの判定 ClipPaste を使うため）。画面の部品はこの JS が箱の中に作る。

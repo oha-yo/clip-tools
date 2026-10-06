@@ -1,3 +1,4 @@
+// https://github.com/oha-yo/clip-tools
 // clip-tools の共通の部品：「結果」の欄（タブ・見出し・罫線の種類・コピー・保存・プレビュー）。
 // 表の変換（table.js）と画像の文字読み取り（ocr.js）の両方で使う。
 // ブログ（WordPress）に組み込んでもテーマとぶつからないよう、id は使わず、渡された箱（root）の中の部品だけを触る。
