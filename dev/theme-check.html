@@ -37,17 +37,19 @@
   </div>
 </div>
 <script>
-// ?tool=table・?tool=ocr・?tool=svg-format で、置くツールを切り替える
+// ?tool=table・?tool=ocr・?tool=svg-format・?tool=subnet-calc・?tool=global-ip-check で、置くツールを切り替える
 const TOOLS = {
   table: { name: '表の変換', box: '<div class="clip-tool" data-tool="table" data-ocr-url="theme-check.html?tool=ocr"></div>' },
   ocr: { name: '画像の文字読み取り', box: '<div class="clip-tool" data-tool="ocr" data-table-url="theme-check.html?tool=table"></div>' },
   'svg-format': { name: 'SVG 整形ツール', box: '<div class="clip-tool" data-tool="svg-format"></div>' },
+  'subnet-calc': { name: 'サブネット計算', js: 'ip-check', box: '<div class="clip-tool" data-tool="ip-check" data-part="range" data-check-url="theme-check.html?tool=global-ip-check"></div>' },
+  'global-ip-check': { name: 'グローバル IP の判定', js: 'ip-check', box: '<div class="clip-tool" data-tool="ip-check" data-part="check" data-range-url="theme-check.html?tool=subnet-calc"></div>' },
 };
 const asked = new URLSearchParams(location.search).get('tool');
 const tool = TOOLS[asked] ? asked : 'table';
 document.querySelector('.entry-title').textContent = TOOLS[tool].name + '（確認用）';
 document.getElementById('tool-here').outerHTML = TOOLS[tool].box;
-for (const src of ['../common/formats.js', '../common/output.js', `../${tool}.js`]) {
+for (const src of ['../common/formats.js', '../common/output.js', `../${TOOLS[tool].js || tool}.js`]) {
   const s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s);
 }
 </script>

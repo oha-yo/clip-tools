@@ -81,3 +81,29 @@
 .clip-tool .ct-preview th,.clip-tool .ct-preview td{border:1px solid var(--ct-line);padding:3px 6px;white-space:nowrap}
 .clip-tool .ct-preview th{background:#f0f2f5}
 .clip-tool .ct-preview p{margin:0 0 4px}
+
+/* IP アドレスの確認（ip-check）。テーマの表・入力欄の見た目（枠・背景・余白）をここで打ち消す */
+.clip-tool .ct-ip-input{display:block;width:100%;margin:0;padding:6px 8px;font-family:Consolas,"BIZ UDGothic",monospace;font-size:15px;line-height:1.5;color:inherit;background:#fff;border:1px solid var(--ct-line);border-radius:6px;box-shadow:none}
+.clip-tool .ct-ip-input:focus{outline:none;border-color:var(--ct-accent)}
+.clip-tool textarea.ct-ip-input{min-height:120px;resize:vertical}
+.clip-tool .ct-ip-out{margin-top:10px}
+.clip-tool .ct-ip-out:empty{display:none}
+.clip-tool table.ct-ip-table{width:100%;border-collapse:collapse;border:0;margin:0;font-size:13px;line-height:1.5;table-layout:auto}
+.clip-tool table.ct-ip-table th,.clip-tool table.ct-ip-table td{font-size:13px;line-height:1.5;border:0;border-bottom:1px solid var(--ct-line);background:none;padding:6px 6px;text-align:left;vertical-align:top;color:inherit}
+.clip-tool table.ct-ip-table th{font-weight:bold;white-space:nowrap;color:var(--ct-sub);width:1%}
+.clip-tool table.ct-ip-table thead th{border-bottom-width:2px}
+.clip-tool table.ct-ip-table code{font-family:Consolas,"BIZ UDGothic",monospace;font-size:13px;background:none;padding:0;color:inherit;word-break:break-all}
+.clip-tool .ct-ip-list-table td:first-child code{white-space:nowrap}
+.clip-tool .ct-ip-kind{margin-top:2px}
+.clip-tool .ct-ip-range{font-family:Consolas,"BIZ UDGothic",monospace;font-size:16px;font-weight:bold;word-break:break-all}
+.clip-tool .ct-ip-copy{padding:1px 10px;font-size:12px;margin-left:6px;vertical-align:1px}
+.clip-tool .ct-ip-sub{font-size:12px;color:var(--ct-sub);margin-top:2px}
+.clip-tool .ct-ip-bin{white-space:nowrap;word-break:normal !important;display:block;overflow-x:auto}
+.clip-tool .ct-ip-src{display:block;font-size:12px;color:var(--ct-sub)}
+.clip-tool .ct-ip-badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:bold;white-space:nowrap;line-height:1.6}
+.clip-tool .ct-ip-global{background:#dafbe1;color:#1a7f37}
+.clip-tool .ct-ip-local{background:#E8EEF8;color:#3d5a8a}
+.clip-tool .ct-ip-mixed{background:#fff8c5;color:#9a6700}
+.clip-tool .ct-ip-bad{background:#ffebe9;color:#c62828}
+.clip-tool .ct-ip-err{color:#c62828;font-size:13px}
+.clip-tool .ct-ip-warn{background:#fff8c5;color:#9a6700;border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:8px}
